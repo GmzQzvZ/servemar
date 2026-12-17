@@ -6902,6 +6902,12 @@ only screen and (min-width: 768px) and (max-width: 991px),
     position: relative;
 }
 
+.preloader-truck {
+    display: block;
+    width: 110px;
+    height: auto;
+}
+
 @-webkit-keyframes rotateWheel {
     from {
         transform: rotate(0deg);
@@ -10379,12 +10385,38 @@ only screen and (min-width: 768px) and (max-width: 991px),
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: 10px;
 }
 
 .contact-custom-btn:hover {
     background-color: #df1118;
     transform: translateY(-2px);
     box-shadow: 0 6px 20px rgba(247, 57, 70, 0.45);
+}
+
+.contact-btn-spinner {
+    display: none;
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(255, 255, 255, 0.45);
+    border-top-color: #ffffff;
+    border-radius: 50%;
+    animation: contact-btn-spin 0.75s linear infinite;
+}
+
+.contact-custom-btn.is-loading {
+    cursor: wait;
+    opacity: 0.85;
+}
+
+.contact-custom-btn.is-loading .contact-btn-spinner {
+    display: inline-block;
+}
+
+@keyframes contact-btn-spin {
+    to {
+        transform: rotate(360deg);
+    }
 }
 
 @media (max-width: 767px) {
@@ -10802,6 +10834,12 @@ only screen and (min-width: 768px) and (max-width: 991px),
 }
 
 /* Tracking Widget */
+.servemar-footer-bottom {
+    display: flex;
+    justify-content: center;
+    text-align: center;
+}
+
 .servemar-tracking-widget {
     max-width: 620px;
     width: 100%;
@@ -10819,6 +10857,7 @@ only screen and (min-width: 768px) and (max-width: 991px),
 .servemar-tracking-form {
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 14px;
 }
 

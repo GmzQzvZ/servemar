@@ -5,6 +5,23 @@
   //      Start Document Ready function
   // ==========================================
   $(document).ready(function () {
+
+  // ===================== Contact Form Submit Spinner Start ======================
+  var contactForm = document.querySelector('.contact-custom-form');
+
+  if (contactForm) {
+    contactForm.addEventListener('submit', function () {
+      var submitButton = contactForm.querySelector('.contact-custom-btn');
+
+      if (submitButton) {
+        submitButton.classList.add('is-loading');
+        submitButton.disabled = true;
+        submitButton.setAttribute('aria-busy', 'true');
+        submitButton.querySelector('.contact-btn-text').textContent = 'Enviando...';
+      }
+    });
+  }
+  // ===================== Contact Form Submit Spinner End ======================
     
   // ============== Mobile Nav Menu Dropdown Js Start =======================
   function toggleSubMenu() {
