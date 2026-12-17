@@ -10,14 +10,47 @@
   var contactForm = document.querySelector('.contact-custom-form');
 
   if (contactForm) {
-    contactForm.addEventListener('submit', function () {
-      var submitButton = contactForm.querySelector('.contact-custom-btn');
+    contactForm.addEventListener('submit', async function (event) {
+      event.preventDefault();
 
-      if (submitButton) {
-        submitButton.classList.add('is-loading');
-        submitButton.disabled = true;
-        submitButton.setAttribute('aria-busy', 'true');
-        submitButton.querySelector('.contact-btn-text').textContent = 'Enviando...';
+      var submitButton = contactForm.querySelector('.contact-custom-btn');
+      var buttonText = submitButton.querySelector('.contact-btn-text');
+      var status = contactForm.querySelector('.contact-form-status');
+
+      submitButton.classList.add('is-loading');
+      submitButton.disabled = true;
+      submitButton.setAttribute('aria-busy', 'true');
+      buttonText.textContent = 'Enviando...';
+      status.textContent = '';
+      status.className = 'contact-form-status';
+
+      try {
+        var formData = new FormData(contactForm);
+        var response = await fetch(contactForm.action, {
+          method: 'POST',
+          headers: {
+            'Accept': 'application/json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(Object.fromEntries(formData.entries()))
+        });
+        var result = await response.json();
+
+        if (!response.ok) {
+          throw new Error(result.error || 'No se pudo enviar el mensaje.');
+        }
+
+        contactForm.reset();
+        status.textContent = 'Mensaje enviado correctamente.';
+        status.classList.add('is-success');
+      } catch (error) {
+        status.textContent = error.message || 'No se pudo enviar el mensaje.';
+        status.classList.add('is-error');
+      } finally {
+        submitButton.classList.remove('is-loading');
+        submitButton.disabled = false;
+        submitButton.removeAttribute('aria-busy');
+        buttonText.textContent = 'Enviar';
       }
     });
   }

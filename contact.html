@@ -392,11 +392,8 @@
                     <div class="contact-custom-card">
                         <p class="contact-custom-note cursor-small">Tu email no será publicado. Los campos obligatorios
                             están marcados con *.</p>
-                        <form action="https://formsubmit.co/sebasgomez270300@gmail.com" method="POST"
+                        <form action="/api/contact" method="POST"
                             class="contact-custom-form">
-                            <input type="hidden" name="_subject" value="Nueva consulta desde el sitio web">
-                            <input type="hidden" name="_captcha" value="true">
-                            <input type="hidden" name="_template" value="table">
                             <div class="contact-custom-field">
                                 <span class="contact-field-icon cursor-small">
                                     <i class="ph-bold ph-user-circle"></i>
@@ -424,6 +421,7 @@
                                     <span class="contact-btn-text">Enviar</span>
                                 </button>
                             </div>
+                            <p class="contact-form-status" role="status" aria-live="polite"></p>
                         </form>
                     </div>
                 </div>
