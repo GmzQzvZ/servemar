@@ -34,10 +34,23 @@
           },
           body: JSON.stringify(Object.fromEntries(formData.entries()))
         });
-        var result = await response.json();
+        var result;
+
+        try {
+          result = await response.json();
+        } catch (jsonError) {
+          throw new Error('El servidor devolvió una respuesta inválida.');
+        }
 
         if (!response.ok) {
-          throw new Error(result.error || 'No se pudo enviar el mensaje.');
+          var serverError = result && result.error;
+          var errorMessage = typeof serverError === 'string'
+            ? serverError
+            : serverError && typeof serverError.message === 'string'
+              ? serverError.message
+              : 'No se pudo enviar el mensaje.';
+
+          throw new Error(errorMessage);
         }
 
         contactForm.reset();
